@@ -8,6 +8,8 @@ Builds/
 Intermediate/
 Binaries/
 DerivedData/
+Logs/
+Recordings/
 
 # IDE
 .vscode/
