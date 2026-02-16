@@ -1,0 +1,34 @@
+# Unity
+Library/
+Temp/
+obj/
+Build/
+Builds/
+.gradle/
+Intermediate/
+Binaries/
+DerivedData/
+
+# IDE
+.vscode/
+.idea/
+*.csproj
+*.sln
+.vs/
+
+# OS
+.DS_Store
+.DS_Store?
+Thumbs.db
+*.swp
+
+# Builds
+*.apk
+*.aab
+*.exe
+*.ipa
+*.app
+*.so
+
+# User-specific files
+UserSettings/
