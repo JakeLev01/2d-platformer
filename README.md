@@ -16,7 +16,10 @@ Small learning project for core 2D platformer mechanics in Unity.
 - Jump + one extra air jump (`extraJumpsValue = 1`)
 - Ground check with `Physics2D.OverlapCircle`
 - Animation switching: idle/run/jump/fall
-- Damage handling from objects tagged `Damage`
+- Damage handling from objects tagged `Damage` (25 damage per hit)
+- Visual feedback: sprite flashes red when taking damage
+- Health bar UI display (Image component with fillAmount)
+- Coin collection system (tracks collected coins)
 - On zero health: reloads `GameScene`
 
 ### Moving Platform (`Assets/Scripts/MovingPlatform.cs`)
@@ -25,10 +28,31 @@ Small learning project for core 2D platformer mechanics in Unity.
 - Parents player while standing on platform
 - Unparents player when leaving platform
 
-### Enemy Patrol Script (`Assets/Scripts/Enemy.cs`)
+### Enemy (`Assets/Scripts/Enemy.cs`)
 
-- Waypoint-based movement and sprite flipping logic
-- Script exists in project; not currently attached in `GameScene`
+- Waypoint-based patrol movement
+- Sprite flipping based on movement direction
+- Tagged as `Damage` - deals 25 damage to player on collision
+- Enemy prefab (`Assets/Enemy.prefab`) configured with animations
+- Enemy animations: run cycle with `ActualEnemy.controller`
+
+### Coin Collection System (`Assets/Scripts/Coin.cs`)
+
+- Collectible coins (Bronze, Silver, Gold variants)
+- Increments player's coin count on collection
+- Coins destroyed upon collection
+- Coin prefabs with spin animations available
+
+### Win Condition (`Assets/Scripts/Flag.cs`)
+
+- Flag object triggers win state when player touches it
+- Pauses game (`Time.timeScale = 0`)
+- Activates win UI panel
+
+### Game Restart (`Assets/Scripts/RestartGame.cs`)
+
+- Button script to restart the game
+- Resets time scale and reloads `GameScene`
 
 ## Controls
 
@@ -65,9 +89,17 @@ From `Packages/manifest.json`:
 - `com.unity.inputsystem`
 - `com.unity.2d.*` packages (animation, spriteshape, tilemap, tooling)
 
+## Game Features
+
+- **Health System**: Player starts with 100 health, takes 25 damage from enemies
+- **Coin Collection**: Collect coins throughout the level
+- **Win Condition**: Reach the flag to win
+- **Enemy Encounters**: Avoid or defeat patrolling enemies
+- **Visual Feedback**: Health bar and damage flash effects
+
 ## Known Gaps / Next Tutorial Steps
 
-- Attach/configure an enemy object that uses `Enemy.cs` in `GameScene`
-- Add UI for health and game-over state
 - Add checkpoints/spawn points instead of full scene reload on death
+- Add coin counter UI display
 - Optionally migrate player input to full Input System actions
+- Add sound effects for coin collection, damage, and win condition
